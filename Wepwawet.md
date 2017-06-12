@@ -1,3 +1,5 @@
+Wepwawet uses change tracking to generalize *undo* operations. They are defined using an embedded DSL. The ultimate goal is to make an out-of-the-box synchronization solution for complex multiplayer games.
+
 ## Entry Points
 See an example of a [game](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/wepwawet/Playground.kt) that runs two parallel players randomly acting on a shared game state.
 
