@@ -1,3 +1,6 @@
+## Entry Points
+See an example of a [game](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/wepwawet/Playground.kt) that runs two parallel players randomly acting on a shared game state.
+
 # Entity DSL
 Entities are subtypes of `Entity`, the constructor must take the `Container` as an argument and can itself have some more arguments. Entities are created by calling `create` from another entity. Entities may have Attributes and Functions, as given hereafter.
 
