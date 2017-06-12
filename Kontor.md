@@ -3,17 +3,10 @@ A network server and client library supporting arbitrary message types and gener
 ## Entry points
 See an exampel chat [client](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChatClient.kt) and [server](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChaServer.kt) that support history of chat messages. An abridged demo is given below.
 
-## Building
-The project should build out of the box. To run properly in IntelliJ, edit the run configuration of the respective main and replace the Kotlin build with a call to the gradle task build. This is neccessary since this project utilizes the serialization compiler plugin.
-
-![IntelliJ run configuration](https://github.com/lukashaertel/kontor/raw/wsdata/config.png)
-
 ## Other takeaways
 This project lays out how to:
 * bridge [Netty](http://netty.io/) and Kotlin coroutines.
 * bridge Netty and the Serialization Prototype.
-
-
 
 ## Client example
 A client is initialized on the classes it may serialize. It is connected ot the server on the local machine, upon connection, the user is promted for a username.
