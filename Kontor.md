@@ -25,7 +25,7 @@ Once the username is entered, the chat client is properly configured, a repeated
 
 ```kotlin
    k.inbound pick { (n, s): Message ->
-        println("$n: $s")
+        println(msg)
     }
 ```
 
@@ -51,7 +51,9 @@ A data class is specified for the messages, it is serializable and appropriate m
 
 ```kotlin
 @Serializable
-data class Message(val username: String, val string: String)
+data class Message(val username: String, val string: String) {
+    override fun toString() = "$username: $string"
+}
 ```
 
 The server is started and awaits connections on the given port. The username is also prompted and a history of chat messages is initialized.
@@ -84,7 +86,7 @@ All incoming messages are sent to all clients except the sender, they are also b
 ```kotlin
     k.inbound pick { (msg, c): From<Message> ->
         history += msg
-        println("${msg.username}: ${msg.string}")
+        println(msg)
 
         // Loopback any message
         k.outbound.sendAllExcept(msg, c)
@@ -104,3 +106,49 @@ The server itself can also chat. Messages are added to the histroy and sent to a
     k.shutdown().join()
 }
 ```
+
+## Cluster node example
+
+A data class is specified for the history, it is serializable, just as the message class. This class will be used to store and transfer the [[Shared state]] of the cluster.
+
+```kotlin
+@Serializable
+data class History(val messages: List<Message> = listOf()) {
+    operator fun plus(message: Message) =
+            History(messages + message)
+}
+```
+
+The history is maintained by a mutable variable. Kontor is configured to read from and write to `history` when transferring the state. Connection to a cluster is established by simply giving the cluster name to `start`.
+
+```kotlin
+var history = History()
+
+fun main(args: Array<String>) = runBlocking {
+    val k = KontorCluster(::history.toProsumer(), History::class, Message::class)
+    println("Joining cluster")
+
+    k.start("Chatty").join()
+```
+
+The previous state is requested first, the history is then printed for the user.
+
+```kotlin
+    // Request message history
+    k.requestState()
+    for (msg in history.messages)
+        println(msg)
+```
+
+Network messages could be handled just like in the server example. This example however is abridged in that point. Incoming chat messages are handled by appending them to the history and printing them.
+
+```kotlin
+    // Handling of messages
+    k.inbound pick { (msg, _): From<Message, Address> ->
+        history += msg
+        println(msg)
+    }
+```
+
+The rest is similar to the client and server examples and therefore left out.
+
