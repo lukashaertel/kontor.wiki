@@ -1,7 +1,7 @@
 A network server and client library supporting arbitrary message types and generalized inbound/outbound channels. This project demonstrates some experimental Kotlin features, namely [Coroutines](https://github.com/Kotlin/kotlinx.coroutines) and the [Serialization Prototype](https://github.com/elizarov/KotlinSerializationPrototypePlayground).
 
 ## Entry points
-See an exampel chat [client](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChatClient.kt), [server](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChaServer.kt) and [cluster node](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChatCluster.kt) that support history of chat messages. An abridged demo is given below.
+See an example chat [client](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChatClient.kt), [server](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChaServer.kt) and [cluster node](https://github.com/lukashaertel/kontor/blob/master/src/main/kotlin/eu/metatools/kontor/ChatCluster.kt) that support history of chat messages. An abridged demo is given below.
 
 ## Other takeaways
 This project lays out how to:
